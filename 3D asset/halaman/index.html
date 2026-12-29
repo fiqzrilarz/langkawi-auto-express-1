@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Langkawi Auto Express 1</title>
+<meta name="claude:search" content="Model 3D interaktif feri kereta Langkawi Auto Express 1, sebuah katamaran ro-ro 57 meter. Pusing dan zum kapal, gerakkan ram haluan dan buritan, keratkan badan kapal, pisahkan aras, naikkan kenderaan, berjalan di atas dek, dan bandingkan dengan sudut foto rujukan. Paparan laut, jeti dan limbungan pada waktu siang, senja dan malam. Interactive 3D ferry model, ship viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#17509c;--bg:light-dark(#fff,#15181a);--ink:light-dark(#17191b,#eceeec);--soft:light-dark(#54595c,#a9b0b1);--line:light-dark(#d9dcda,#33393b);--fill:light-dark(#f0f1ee,#22272a);--act:light-dark(#17509c,#9cc2f5);--actfill:light-dark(#17509c,#2a63b4);--ok:light-dark(#1d6b3c,#8fd3a6);--est:light-dark(#8f4a00,#f0b56a);--glass:light-dark(#fffffff0,#15181aeb);--head:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"Segoe UI",Roboto,Arial,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 384px;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#f08a00,#ffb54a);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* header band in the ship's blue */
+header{grid-column:1/-1;background:var(--blue);color:#fff;--claude-color:#fff;--claude-background:transparent}
+claude-header{display:flex;align-items:center;gap:4px 12px;min-height:44px;padding:4px 16px}
+h1{font:700 21px/1.1 var(--head);margin:0;white-space:nowrap}
+header p{margin:0;font-size:14px;line-height:1.2;opacity:.88;flex:1}
+
+/* stage */
+#stage{position:relative;overflow:hidden;background:light-dark(#b9d6e6,#0d1420);isolation:isolate}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#cv:active{cursor:grabbing}
+#marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#marks button{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px;padding:0;border:0;background:none;pointer-events:auto;border-radius:50%}
+#marks button::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#f08a1c;border:2px solid #fff;box-shadow:0 1px 4px #0008;transition:inset .12s}
+#marks button:hover::before,#marks button:focus-visible::before,#marks button[aria-current=true]::before{inset:8px}
+#marks span{position:absolute;left:50%;bottom:33px;translate:-50% 0;background:#17191b;color:#fff;font-size:14px;font-weight:500;line-height:1.2;padding:5px 9px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none}
+#marks button:hover span,#marks button:focus-visible span,#marks button[aria-current=true] span{opacity:1}
+#marks button:hover{z-index:2}
+#dims span{position:absolute;left:0;top:0;background:#fff;color:#17191b;font:600 15px/1.2 var(--head);padding:3px 8px;border-radius:3px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px #0005}
+#dims i{font-style:normal}
+.tools{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.tools button{width:44px;height:44px;border:0;border-radius:6px;background:var(--glass);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 4px #0003}
+.tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#views{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:12px 12px 14px;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+#views button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:6px;background:var(--glass);font-weight:500;box-shadow:0 1px 4px #0003}
+#views button[aria-pressed=true]{background:var(--actfill);color:#fff}
+#note{position:absolute;left:12px;top:12px;max-width:min(420px,calc(100% - 82px));background:var(--glass);padding:10px 14px;border-radius:6px;box-shadow:0 1px 4px #0003;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#note p{margin:0;flex:1 1 180px}
+#note button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--actfill);color:#fff;font-weight:600}
+#stick{position:absolute;left:20px;bottom:22px;width:124px;height:124px;border-radius:50%;background:#ffffff40;border:2px solid #ffffffb0;touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fffffff0;box-shadow:0 1px 5px #0006}
+
+/* loading */
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:inherit;color:light-dark(#10304f,#dfe9f2);transition:opacity .5s}
+#load.done{opacity:0;pointer-events:none}
+#load svg{width:min(420px,78vw)}
+#load p{margin:0}
+#load b{font:700 24px/1.1 var(--head)}
+#bar{width:min(320px,70vw);height:8px;border-radius:4px;background:light-dark(#ffffff90,#ffffff26);overflow:hidden}
+#bar i{display:block;height:100%;width:2%;background:light-dark(#17509c,#9cc2f5);transition:width .2s}
+
+/* panel */
+#panel{display:grid;grid-template-rows:auto minmax(0,1fr);border-inline-start:1px solid var(--line);background:var(--bg)}
+[role=tablist]{display:grid;grid-template-columns:repeat(4,auto);border-bottom:1px solid var(--line);padding:0 8px}
+[role=tab]{min-height:48px;padding:0 6px;border:0;background:none;font:600 17px/1 var(--head);color:var(--soft);border-bottom:3px solid transparent;border-top:3px solid transparent}
+[role=tab][aria-selected=true]{color:var(--act);border-bottom-color:var(--act)}
+[role=tabpanel]{overflow-y:auto;padding:4px 20px 32px;overscroll-behavior:contain}
+h2{font:700 19px/1.2 var(--head);margin:24px 0 10px}
+[role=tabpanel]>h2:first-child,section:first-child>h2{margin-top:18px}
+.p,li,td{line-height:1.45}
+.p{margin:0 0 12px}
+.s{font-size:14px;color:var(--soft);line-height:1.4;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border:0;border-radius:6px;background:var(--fill);font-weight:500;text-align:start}
+.btn:hover{background:light-dark(#e4e6e2,#2d3437)}
+.btn.main{background:var(--actfill);color:#fff;font-weight:600}
+.btn.main:hover{background:light-dark(#124383,#3471c7)}
+.btn:disabled{opacity:.5;cursor:default}
+.grow>*{flex:1 1 158px;text-align:center;padding-inline:8px}
+fieldset{border:0;margin:0 0 12px;padding:0}
+legend,.lab{font-weight:500;padding:0;margin:0 0 6px;display:block}
+.seg{display:flex;background:var(--fill);border-radius:6px;padding:3px}
+.seg label{flex:1 1 auto;position:relative;text-align:center}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:40px;padding:0 8px;border-radius:4px;font-weight:500}
+.seg input:checked+span{background:var(--actfill);color:#fff}
+.seg input:focus-visible+span{outline:3px solid light-dark(#f08a00,#ffb54a);outline-offset:1px}
+.sl{margin-bottom:10px}
+.sl div{display:flex;justify-content:space-between;gap:12px}
+.sl label{font-weight:500}
+.sl output{color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--actfill);display:block;touch-action:pan-y}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:0;accent-color:var(--actfill);flex:none}
+
+/* parts */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 0;display:flex;align-items:center;gap:12px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary>span:first-child{flex:1}
+details[open]>summary{color:var(--act);font-weight:600}
+.tag{font-size:14px;font-weight:500;white-space:nowrap}
+.tag.sah,.tag.data{color:var(--ok)}.tag.ukur{color:var(--act)}.tag.agak{color:var(--est)}
+details p{margin:0 0 12px}
+details .btn{margin-bottom:14px}
+
+table{border-collapse:collapse;width:100%}
+td,th{padding:9px 0;border-top:1px solid var(--line);text-align:start;vertical-align:top;font-weight:400}
+td+td{padding-inline-start:12px}
+.num td:nth-child(2){font-weight:600;font-variant-numeric:tabular-nums}
+.num td:last-child{white-space:nowrap}
+a{color:var(--act);text-underline-offset:3px}
+ul{margin:0;padding:0;list-style:none}
+li{border-top:1px solid var(--line)}
+li>a{display:block;padding:11px 0}
+.ref{padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.ref a{font-size:15px;padding:4px 0}
+.ref .btn{grid-row:1/3;grid-column:2}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.big div{background:var(--blue);color:#fff;border-radius:6px;padding:12px 14px}
+.big b{display:block;font:700 40px/1 var(--head)}
+.big span{font-size:15px}
+
+body.full{grid-template-columns:minmax(0,1fr)}body.full #panel{display:none}
+@media(max-width:999px){
+ body{grid-template:auto minmax(220px,54%) minmax(0,1fr)/minmax(0,1fr)}
+ body.full{grid-template-rows:auto minmax(0,1fr)}
+ #panel{border-inline-start:0;border-top:1px solid var(--line)}
+ #views{justify-content:start}
+ [role=tabpanel]{padding-inline:16px}
+ .cols{columns:2;column-gap:32px}.cols>section{break-inside:avoid}
+}
+@media(max-width:640px){#dims i{display:none}.cols{columns:1}header p{display:none}claude-header{padding-inline:12px}h1{flex:1;font-size:20px}#views{padding:8px 8px 10px}.tools{right:8px;top:8px}#note{left:8px;top:8px;max-width:calc(100% - 68px)}.tools .opt{display:none}}
+@media(max-width:999px) and (max-height:560px) and (orientation:landscape){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 310px}#panel{border-top:0;border-inline-start:1px solid var(--line)}.cols{columns:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><claude-header><h1>Langkawi Auto Express 1</h1><p>Model 3D interaktif, tidak rasmi</p></claude-header></header>
+
+<main id="stage">
+  <canvas id="cv" tabindex="0" role="application" aria-label="Model 3D feri. Kekunci anak panah memusing kapal, tanda tambah dan tolak untuk zum."></canvas>
+  <div id="marks" aria-label="Penanda bahagian"></div>
+  <div id="dims" aria-hidden="true" hidden></div>
+  <nav id="views" aria-label="Sudut pandangan"></nav>
+  <div class="tools">
+    <button id="t-full" type="button" aria-label="Besarkan paparan" title="Besarkan paparan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="t-in" class="opt" type="button" aria-label="Zum masuk" title="Zum masuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="t-out" class="opt" type="button" aria-label="Zum keluar" title="Zum keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div id="note" role="status" hidden><p></p><button type="button"></button></div>
+  <div id="stick" hidden aria-hidden="true"><i></i></div>
+  <div id="load">
+    <svg viewBox="0 0 420 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 62h388l10 1-11 24H12zM8 62V26h176v36M8 26V9h146v17M154 9h34l5 17M190 26l3 36M44 9V2h16v7M170 9V1M350 62V44h44v18M394 60l18-34M8 60-0 32"/><path d="M20 17h118M22 36h146" stroke-dasharray="9 6"/></g></svg>
+    <p><b>Langkawi Auto Express 1</b></p>
+    <p id="loadt">Memuatkan enjin 3D</p>
+    <div id="bar" role="progressbar" aria-label="Kemajuan memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </div>
+</main>
+
+<aside id="panel" aria-label="Kawalan dan maklumat">
+  <div role="tablist" aria-label="Panel">
+    <button role="tab" id="tab-kawal" aria-controls="kawal" aria-selected="true" type="button">Kawal</button>
+    <button role="tab" id="tab-bahagian" aria-controls="bahagian" aria-selected="false" tabindex="-1" type="button">Bahagian</button>
+    <button role="tab" id="tab-ukuran" aria-controls="ukuran" aria-selected="false" tabindex="-1" type="button">Ukuran</button>
+    <button role="tab" id="tab-rujukan" aria-controls="rujukan" aria-selected="false" tabindex="-1" type="button">Rujukan</button>
+  </div>
+
+  <div role="tabpanel" id="kawal" aria-labelledby="tab-kawal" tabindex="-1"><div class="cols">
+    <section><h2>Ram dan kenderaan</h2>
+      <div class="sl"><div><label for="r-bow">Ram haluan</label><output id="o-bow" for="r-bow"></output></div><input id="r-bow" type="range" min="0" max="100" value="0"></div>
+      <div class="sl"><div><label for="r-stern">Ram buritan</label><output id="o-stern" for="r-stern"></output></div><input id="r-stern" type="range" min="0" max="100" value="0"></div>
+      <div class="row grow"><button id="b-naik" class="btn main" type="button">Naikkan kenderaan</button><button id="b-turun" class="btn main" type="button">Turunkan kenderaan</button></div>
+      <label class="ck"><input id="c-cars" type="checkbox" checked> Kenderaan di geladak</label></section>
+    <section><h2>Lihat ke dalam</h2>
+      <fieldset><legend>Keratan</legend><div class="seg" id="g-cut"><label><input type="radio" name="cut" value="tiada" id="cut-tiada" checked><span>Tiada</span></label><label><input type="radio" name="cut" value="mem" id="cut-mem"><span>Panjang</span></label><label><input type="radio" name="cut" value="lin" id="cut-lin"><span>Lintang</span></label><label><input type="radio" name="cut" value="dat" id="cut-dat"><span>Datar</span></label></div></fieldset>
+      <div class="sl" id="w-at" hidden><div><label for="r-at">Kedudukan keratan</label><output id="o-at" for="r-at"></output></div><input id="r-at" type="range" step="0.05"></div>
+      <div class="sl"><div><label for="r-apart">Pisahkan aras</label><output id="o-apart" for="r-apart"></output></div><input id="r-apart" type="range" min="0" max="100" value="0"></div></section>
+    <section><h2>Berjalan di atas kapal</h2><div class="row" id="g-walk"></div></section>
+    <section><h2>Tempat dan masa</h2>
+      <fieldset><legend>Tempat</legend><div class="seg"><label><input type="radio" name="place" value="laut" id="pl-laut" checked><span>Laut</span></label><label><input type="radio" name="place" value="jeti" id="pl-jeti"><span>Jeti</span></label><label><input type="radio" name="place" value="limbungan" id="pl-limbungan"><span>Limbungan</span></label></div></fieldset>
+      <fieldset><legend>Masa</legend><div class="seg"><label><input type="radio" name="time" value="siang" id="ti-siang" checked><span>Siang</span></label><label><input type="radio" name="time" value="senja" id="ti-senja"><span>Senja</span></label><label><input type="radio" name="time" value="malam" id="ti-malam"><span>Malam</span></label></div></fieldset></section>
+    <section><h2>Paparan</h2>
+      <label class="ck"><input id="c-marks" type="checkbox" checked> Penanda bahagian</label>
+      <label class="ck"><input id="c-dims" type="checkbox"> Garis ukuran</label>
+      <label class="ck"><input id="c-spin" type="checkbox"> Pusing perlahan</label>
+      <fieldset><legend>Penutup corong</legend><div class="seg"><label><input type="radio" name="cap" value="hitam" id="cap-hitam" checked><span>Hitam, foto baharu</span></label><label><input type="radio" name="cap" value="putih" id="cap-putih"><span>Putih, foto lama</span></label></div></fieldset></section>
+    <section id="s-save" hidden><h2>Simpan</h2><div class="row grow"><button id="b-png" class="btn" type="button">Gambar PNG</button><button id="b-glb" class="btn" type="button">Model GLB</button></div><p class="s" id="save-msg" role="status">Fail GLB boleh dibuka dalam Blender dan perisian 3D lain.</p></section>
+  </div></div>
+
+  <div role="tabpanel" id="bahagian" aria-labelledby="tab-bahagian" tabindex="-1" hidden></div>
+  <div role="tabpanel" id="ukuran" aria-labelledby="tab-ukuran" tabindex="-1" hidden></div>
+  <div role="tabpanel" id="rujukan" aria-labelledby="tab-rujukan" tabindex="-1" hidden></div>
+</aside>
+
+<script>
+{
+  /* load the page's own files in order and show how far it has got */
+  const files = [['lib/three-0.186.1.min.js', 807], ['js/kit.js', 19], ['js/lettering.js', 30], ['js/hull.js', 14], ['js/fore.js', 34], ['js/house.js', 34], ['js/bridge.js', 9], ['js/interior.js', 11], ['js/vehicles.js', 22], ['js/env.js', 23], ['js/data.js', 17], ['js/app.js', 39], ['js/ui.js', 16]];
+  const total = files.reduce((s, f) => s + f[1], 0), bar = document.getElementById('bar'), text = document.getElementById('loadt'); let got = 0;
+  window.PROGRESS = (k, t) => { const v = Math.round(k * 100); bar.firstElementChild.style.width = Math.max(2, v) + '%'; bar.setAttribute('aria-valuenow', v); if (t) text.textContent = t; };
+  files.forEach(([src, kb]) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = () => { got += kb; PROGRESS(got / total * .55); }; s.onerror = () => { text.textContent = 'Fail ' + src + ' tidak dapat dimuatkan. Muat semula halaman ini.'; }; document.body.append(s); });
+}
+</script>
+</body>
+</html>
